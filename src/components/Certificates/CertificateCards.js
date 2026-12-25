@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Card from "react-bootstrap/Card";
-import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
-import { FiExternalLink, FiZoomIn } from "react-icons/fi";
-import { TbCertificate } from "react-icons/tb";
+import { FiExternalLink, FiZoomIn, FiAward } from "react-icons/fi";
 
 function CertificateCards({ img, title, issuer, date, description, link, icon, priority = false }) {
   const [showModal, setShowModal] = useState(false);
@@ -27,7 +25,6 @@ function CertificateCards({ img, title, issuer, date, description, link, icon, p
         }
       },
       {
-        // Start loading images slightly before they scroll into view
         rootMargin: "450px 0px",
         threshold: 0.01,
       }
@@ -45,10 +42,7 @@ function CertificateCards({ img, title, issuer, date, description, link, icon, p
             ref={imgContainerRef}
             className="certificate-img-container"
             onClick={() => setShowModal(true)}
-            style={{
-              backgroundColor: "rgba(255, 255, 255, 0.04)",
-              minHeight: "190px",
-            }}
+            style={{ minHeight: "200px" }}
           >
             {shouldLoad && (
               <img
@@ -58,90 +52,57 @@ function CertificateCards({ img, title, issuer, date, description, link, icon, p
                 decoding="async"
                 onLoad={() => setIsLoaded(true)}
                 className="certificate-img"
-                style={{
-                  opacity: isLoaded ? 1 : 0,
-                  transition: "opacity 0.35s ease-in-out",
-                }}
+                style={{ opacity: isLoaded ? 1 : 0 }}
               />
             )}
           </div>
         )}
 
-        <Card.Body style={{ padding: "18px 20px", display: "flex", flexDirection: "column", flexGrow: 1 }}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: "10px", marginBottom: "8px" }}>
-            <div style={{ fontSize: "1.4em", color: "#c770f0", marginTop: "2px", flexShrink: 0 }}>
-              {icon || <TbCertificate />}
+        <Card.Body className="certificate-card-body">
+          <div style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
+            <div style={{ color: "var(--text-muted)", marginTop: "3px", flexShrink: 0, display: "inline-flex" }}>
+              {icon || <FiAward size={16} />}
             </div>
-            <div style={{ flexGrow: 1 }}>
-              <Card.Title style={{ fontSize: "1.1em", fontWeight: "700", color: "#ffffff", margin: 0, lineHeight: "1.4" }}>
-                {title}
-              </Card.Title>
-              <div style={{ color: "#c770f0", fontSize: "0.88em", marginTop: "4px" }}>
-                <strong style={{ color: "#e3b1f7" }}>{issuer}</strong> {date && `• ${date}`}
+            <div style={{ flexGrow: 1, minWidth: 0 }}>
+              <Card.Title className="certificate-title">{title}</Card.Title>
+              <div className="certificate-meta mono">
+                <span className="certificate-issuer">{issuer}</span>
+                {date && ` · ${date}`}
               </div>
             </div>
           </div>
 
           {description && (
-            <Card.Text
-              style={{
-                color: "#d1d5db",
-                fontSize: "0.9em",
-                lineHeight: "1.6",
-                marginTop: "10px",
-                marginBottom: "12px",
-                flexGrow: 1,
-              }}
-            >
-              {description}
-            </Card.Text>
+            <Card.Text className="certificate-desc">{description}</Card.Text>
           )}
 
-          <div style={{ marginTop: "auto", paddingTop: "12px", display: "flex", gap: "10px", flexWrap: "wrap" }}>
+          <div style={{ marginTop: "auto", display: "flex", gap: "8px", flexWrap: "wrap" }}>
             {img && (
-              <Button
-                variant="outline-secondary"
-                size="sm"
+              <button
+                type="button"
                 onClick={() => setShowModal(true)}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  fontSize: "0.85em",
-                  borderColor: "rgba(199, 112, 240, 0.4)",
-                  color: "#e3b1f7",
-                  borderRadius: "20px",
-                  padding: "4px 12px",
-                }}
+                className="btn-unslop-secondary btn-sm-control"
               >
-                <FiZoomIn /> Preview
-              </Button>
+                <FiZoomIn size={15} />
+                <span>Preview</span>
+              </button>
             )}
 
             {link && (
-              <Button
-                variant="primary"
-                size="sm"
+              <a
                 href={link}
                 target="_blank"
                 rel="noreferrer"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  fontSize: "0.85em",
-                  borderRadius: "20px",
-                  padding: "4px 14px",
-                }}
+                className="btn-unslop-primary btn-sm-control"
               >
-                <FiExternalLink /> Verify
-              </Button>
+                <FiExternalLink size={15} />
+                <span>Verify</span>
+              </a>
             )}
           </div>
         </Card.Body>
       </Card>
 
-      {/* Lightbox Modal */}
       {img && (
         <Modal
           show={showModal}
@@ -149,20 +110,19 @@ function CertificateCards({ img, title, issuer, date, description, link, icon, p
           size="lg"
           centered
           contentClassName="certificate-modal-content"
-          style={{ backdropFilter: "blur(5px)" }}
         >
           <Modal.Header
             closeButton
             closeVariant="white"
             style={{
-              background: "#0a0416",
-              borderBottom: "1px solid rgba(199, 112, 240, 0.25)",
-              color: "#ffffff",
+              backgroundColor: "var(--bg-surface)",
+              borderBottom: "1px solid var(--border-hairline)",
+              color: "var(--text-primary)",
             }}
           >
-            <Modal.Title style={{ fontSize: "1.1em", fontWeight: "700" }}>{title}</Modal.Title>
+            <Modal.Title style={{ fontSize: "16px", fontWeight: 500 }}>{title}</Modal.Title>
           </Modal.Header>
-          <Modal.Body style={{ background: "#000000", textAlign: "center", padding: "15px" }}>
+          <Modal.Body style={{ backgroundColor: "var(--bg-deepest)", textAlign: "center", padding: "16px" }}>
             <img
               src={img}
               alt={title}
@@ -170,30 +130,28 @@ function CertificateCards({ img, title, issuer, date, description, link, icon, p
                 maxWidth: "100%",
                 maxHeight: "80vh",
                 objectFit: "contain",
-                borderRadius: "8px",
-                boxShadow: "0 0 25px rgba(0,0,0,0.8)",
+                borderRadius: "6px",
               }}
             />
           </Modal.Body>
           {link && (
             <Modal.Footer
               style={{
-                background: "#0a0416",
-                borderTop: "1px solid rgba(199, 112, 240, 0.25)",
+                backgroundColor: "var(--bg-surface)",
+                borderTop: "1px solid var(--border-hairline)",
                 justifyContent: "space-between",
               }}
             >
-              <span style={{ color: "#c770f0", fontSize: "0.9em" }}>{issuer}</span>
-              <Button
-                variant="primary"
-                size="sm"
+              <span style={{ color: "var(--accent)", fontSize: "14px", fontWeight: 500 }}>{issuer}</span>
+              <a
                 href={link}
                 target="_blank"
                 rel="noreferrer"
-                style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
+                className="btn-unslop-primary btn-sm-control"
               >
-                <FiExternalLink /> Verify Official Credential
-              </Button>
+                <FiExternalLink size={15} />
+                <span>Verify official credential</span>
+              </a>
             </Modal.Footer>
           )}
         </Modal>

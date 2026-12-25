@@ -1,6 +1,5 @@
 import React from "react";
-import { FaUsers, FaCalendarAlt, FaMapMarkerAlt, FaMicrophone } from "react-icons/fa";
-import { AiFillYoutube } from "react-icons/ai";
+import { FiUsers, FiCalendar, FiMapPin, FiMic, FiVideo } from "react-icons/fi";
 
 function CommunityTimeline() {
   const activities = [
@@ -9,7 +8,7 @@ function CommunityTimeline() {
       company: "IEEE",
       date: "Nov 2026",
       location: "Benha University",
-      icon: <FaMicrophone />,
+      icon: <FiMic size={16} />,
       points: [
         "Represented the AI track at a tech event for 300+ students, covering AI career paths, real-world applications, and productivity workflows.",
       ],
@@ -19,7 +18,7 @@ function CommunityTimeline() {
       company: "YouTube (@Karim-Ehab-AI)",
       date: "Dec 2025 – Present",
       location: "Online",
-      icon: <AiFillYoutube />,
+      icon: <FiVideo size={16} />,
       points: [
         "Publishing in-depth technical video content covering AI, Machine Learning, Deep Learning, LLMs, RAG architectures, and vector databases.",
         "Sharing practical tutorials to empower the developer community in building production-ready AI applications.",
@@ -30,7 +29,7 @@ function CommunityTimeline() {
       company: "Google Developer Group on Campus (GDG)",
       date: "Sep 2025 – Aug 2026",
       location: "Benha University",
-      icon: <FaUsers />,
+      icon: <FiUsers size={16} />,
       points: [
         "Led AI workshops and practical projects for 35+ regular attendees across ML, NLP, LLMs, and Generative AI workflows.",
         "Mentored aspiring developers and coordinated technical hands-on sessions on modern AI architectures.",
@@ -51,16 +50,16 @@ function CommunityTimeline() {
                 <div className="timeline-company">{act.company}</div>
               </div>
               <div className="timeline-meta">
-                <span className="timeline-badge">
-                  <FaCalendarAlt style={{ fontSize: "0.85em" }} /> {act.date}
+                <span className="timeline-meta-item">
+                  <FiCalendar size={12} /> {act.date}
                 </span>
-                <span className="timeline-badge">
-                  <FaMapMarkerAlt style={{ fontSize: "0.85em" }} /> {act.location}
+                <span className="timeline-meta-item">
+                  <FiMapPin size={12} /> {act.location}
                 </span>
               </div>
             </div>
 
-            <ul className="timeline-desc">
+            <ul className="timeline-desc tabular-nums">
               {act.points.map((point, pIdx) => (
                 <li key={pIdx}>{point}</li>
               ))}
@@ -73,4 +72,3 @@ function CommunityTimeline() {
 }
 
 export default CommunityTimeline;
-

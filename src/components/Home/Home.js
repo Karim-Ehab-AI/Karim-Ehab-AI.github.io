@@ -1,7 +1,7 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import homeLogo from "../../Assets/home-main.svg";
-import Particle from "../Particle";
 import Home2 from "./Home2";
 import Type from "./Type";
 import {
@@ -10,108 +10,100 @@ import {
   AiOutlineMail,
 } from "react-icons/ai";
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
+import { FiArrowRight, FiFileText } from "react-icons/fi";
 
 function Home() {
+  const socialLinks = [
+    {
+      href: "https://www.linkedin.com/in/karim-ehab-b221a22a3/",
+      label: "LinkedIn",
+      icon: <FaLinkedinIn size={16} />,
+    },
+    {
+      href: "mailto:karim.ehab.ai@gmail.com",
+      label: "Email",
+      icon: <AiOutlineMail size={16} />,
+    },
+    {
+      href: "https://github.com/Karim-Ehab-AI",
+      label: "GitHub",
+      icon: <AiFillGithub size={16} />,
+    },
+    {
+      href: "https://www.youtube.com/@Karim-Ehab-AI",
+      label: "YouTube",
+      icon: <AiFillYoutube size={16} />,
+    },
+    {
+      href: "https://wa.me/Karim.Ehab.AI",
+      label: "WhatsApp",
+      title: "WhatsApp: @Karim.Ehab.AI",
+      icon: <FaWhatsapp size={16} />,
+    },
+  ];
+
   return (
     <section>
       <Container fluid className="home-section" id="home">
-        <Particle />
-        <Container className="home-content">
-          <Row>
-            <Col md={7} className="home-header">
-              <h1 style={{ paddingBottom: 15 }} className="heading">
-                Hi There!{" "}
-                <span className="wave" role="img" aria-labelledby="wave">
-                  👋🏻
-                </span>
-              </h1>
-
-              <h1 className="heading-name">
-                I'M
-                <strong className="main-name"> KARIM EHAB</strong>
-              </h1>
-
-              <div style={{ padding: 50, textAlign: "left" }}>
+        <Container>
+          <Row className="align-items-center hero-enter">
+            <Col lg={7} md={7}>
+              <div className="home-eyebrow">AI Engineer · Cairo, Egypt</div>
+              <h1 className="home-title">Karim Ehab</h1>
+              <div className="home-type-row">
                 <Type />
+              </div>
+              <p className="home-subhead">
+                Building production RAG systems, hybrid retrieval pipelines, and
+                evaluation-driven multi-agent workflows.
+              </p>
+              <div className="home-actions">
+                <Link to="/project" className="btn-unslop-primary btn-hero">
+                  <span>View projects</span>
+                  <FiArrowRight size={16} />
+                </Link>
+                <Link to="/resume" className="btn-unslop-secondary btn-hero">
+                  <FiFileText size={16} />
+                  <span>Resume</span>
+                </Link>
               </div>
             </Col>
 
-            <Col md={5} style={{ paddingBottom: 20 }}>
+            <Col lg={5} md={5} className="home-visual-wrap">
               <img
                 src={homeLogo}
-                alt="home pic"
-                className="img-fluid"
-                style={{ maxHeight: "450px" }}
+                alt="Illustration of a developer working at a dark desk"
+                className="home-visual-img"
               />
             </Col>
           </Row>
         </Container>
       </Container>
+
       <Home2 />
 
-      <Container>
-        <Row style={{ paddingTop: "50px", paddingBottom: "80px" }}>
-          <Col md={12} className="home-about-social">
-            <h1>Find Me On</h1>
-            <p>
-              Feel free to <span className="purple">connect </span>with me
-            </p>
-            <ul className="home-about-social-links">
-              <li className="social-icons">
-                <a
-                  href="https://www.linkedin.com/in/karim-ehab-b221a22a3/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
-                  <FaLinkedinIn />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="mailto:karim.ehab.ai@gmail.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour home-social-icons"
-                >
-                  <AiOutlineMail />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="https://github.com/Karim-Ehab-AI"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
-                  <AiFillGithub />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="https://www.youtube.com/@Karim-Ehab-AI"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="icon-colour  home-social-icons"
-                >
-                  <AiFillYoutube />
-                </a>
-              </li>
-              <li className="social-icons">
-                <a
-                  href="https://wa.me/Karim.Ehab.AI"
-                  target="_blank"
-                  rel="noreferrer"
-                  title="WhatsApp: @Karim.Ehab.AI"
-                  aria-label="WhatsApp (@Karim.Ehab.AI)"
-                  className="icon-colour  home-social-icons"
-                >
-                  <FaWhatsapp />
-                </a>
-              </li>
-            </ul>
-          </Col>
-        </Row>
+      <Container className="home-connect-section">
+        <h2 className="home-connect-title">Connect</h2>
+        <p className="home-connect-subtitle">
+          Reach out for AI engineering roles, technical speaking, or collaboration
+        </p>
+        <ul className="social-link-list">
+          {socialLinks.map((item) => (
+            <li key={item.label}>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                title={item.title || item.label}
+                aria-label={item.title || item.label}
+                className="social-link-btn"
+              >
+                {item.icon}
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

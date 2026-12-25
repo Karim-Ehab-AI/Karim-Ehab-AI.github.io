@@ -1,6 +1,5 @@
 import React from "react";
 import { Container } from "react-bootstrap";
-import Particle from "../Particle";
 import Github from "./Github";
 import Techstack from "./Techstack";
 import ExperienceTimeline from "./ExperienceTimeline";
@@ -9,50 +8,55 @@ import CommunityTimeline from "./CommunityTimeline";
 
 function About() {
   return (
-    <>
-      <Particle />
-      <Container fluid className="about-section">
-        <Container>
-          {/* 1. Experience */}
-          <h1 className="project-heading" style={{ paddingBottom: "10px" }}>
-            Professional <strong className="purple">Experience</strong>
-          </h1>
-          <p style={{ color: "#d1d5db", textAlign: "center", marginBottom: "15px" }}>
-            My engineering internships, traineeships, and production AI development.
+    <Container fluid className="page-section">
+      <Container>
+        <div className="page-header">
+          <h1 className="page-title">About</h1>
+          <p className="page-subtitle">
+            Engineering experience, technical stack, education, and community work
+          </p>
+        </div>
+
+        {/* 1. Experience */}
+        <section className="about-block">
+          <h2 className="block-heading">Experience</h2>
+          <p className="block-subtitle">
+            Engineering internships, traineeships, and production AI development
           </p>
           <ExperienceTimeline />
+        </section>
 
-          {/* 2. Skills */}
-          <h1 className="project-heading" style={{ paddingTop: "50px", paddingBottom: "10px" }}>
-            Professional <strong className="purple">Skillset</strong>
-          </h1>
-          <p style={{ color: "#d1d5db", textAlign: "center", marginBottom: "25px" }}>
-            Core technologies, AI frameworks, and vector databases I leverage in building scalable systems.
+        {/* 2. Skills */}
+        <section className="about-block">
+          <h2 className="block-heading">Technical stack</h2>
+          <p className="block-subtitle">
+            Core technologies, AI frameworks, and vector databases used in production
           </p>
           <Techstack />
+        </section>
 
-          {/* 3. Education */}
-          <h1 className="project-heading" style={{ paddingTop: "40px", paddingBottom: "10px" }}>
-            Academic <strong className="purple">Education</strong>
-          </h1>
+        {/* 3. Education */}
+        <section className="about-block">
+          <h2 className="block-heading">Education</h2>
           <Education />
+        </section>
 
-          {/* 4. Community and Volunteer */}
-          <h1 className="project-heading" style={{ paddingTop: "50px", paddingBottom: "10px" }}>
-            Community &amp; <strong className="purple">Volunteering</strong>
-          </h1>
-          <p style={{ color: "#d1d5db", textAlign: "center", marginBottom: "15px" }}>
-            Leadership roles, community workshops, and technical content creation.
+        {/* 4. Community and Volunteer */}
+        <section className="about-block">
+          <h2 className="block-heading">Community &amp; speaking</h2>
+          <p className="block-subtitle">
+            Leadership roles, technical workshops, and educational content creation
           </p>
           <CommunityTimeline />
+        </section>
 
-          {/* 5. Days I Code */}
-          <div style={{ paddingTop: "35px" }}>
-            <Github />
-          </div>
-        </Container>
+        {/* 5. Days I Code */}
+        <section className="about-block">
+          <h2 className="block-heading">GitHub activity</h2>
+          <Github />
+        </section>
       </Container>
-    </>
+    </Container>
   );
 }
 

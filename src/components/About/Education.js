@@ -1,7 +1,7 @@
 import React from "react";
 import { Row, Col } from "react-bootstrap";
 import shoubraLogo from "../../Assets/shoubra-logo.jpg";
-import { FaGraduationCap, FaCalendarAlt, FaMapMarkerAlt, FaBookOpen, FaAward } from "react-icons/fa";
+import { FiCalendar, FiMapPin, FiAward } from "react-icons/fi";
 
 const coursework = [
   "Software Engineering",
@@ -20,8 +20,8 @@ const coursework = [
 function Education() {
   return (
     <div className="education-card">
-      <Row className="align-items-center">
-        <Col md={3} className="education-logo-container">
+      <Row className="align-items-center g-4">
+        <Col md={2} className="education-logo-container">
           <img
             src={shoubraLogo}
             alt="Faculty of Engineering at Shoubra - Benha University"
@@ -29,45 +29,57 @@ function Education() {
           />
         </Col>
 
-        <Col md={9} style={{ paddingLeft: "25px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
-            <FaGraduationCap style={{ fontSize: "1.6em", color: "#c770f0" }} />
-            <h3 style={{ fontSize: "1.35em", fontWeight: "700", color: "#ffffff", margin: 0 }}>
-              Bachelor of Science in Computer Engineering
-            </h3>
-          </div>
+        <Col md={10}>
+          <h3
+            style={{
+              fontSize: "20px",
+              fontWeight: 500,
+              color: "var(--text-primary)",
+              margin: "0 0 4px 0",
+            }}
+          >
+            Bachelor of Science in Computer Engineering
+          </h3>
 
-          <h5 style={{ color: "#c770f0", fontWeight: "600", marginBottom: "12px", fontSize: "1.05em" }}>
+          <div
+            style={{
+              color: "var(--accent)",
+              fontWeight: 500,
+              marginBottom: "12px",
+              fontSize: "15px",
+            }}
+          >
             Benha University – Faculty of Engineering at Shoubra
-          </h5>
+          </div>
 
           <div className="timeline-meta" style={{ marginBottom: "14px" }}>
-            <span className="timeline-badge">
-              <FaCalendarAlt style={{ fontSize: "0.85em" }} /> 2022 – 2027
+            <span className="timeline-meta-item">
+              <FiCalendar size={12} /> 2022 – 2027
             </span>
-            <span className="timeline-badge">
-              <FaMapMarkerAlt style={{ fontSize: "0.85em" }} /> Cairo, Egypt
+            <span className="timeline-meta-item">
+              <FiMapPin size={12} /> Cairo, Egypt
             </span>
-            <span
-              className="timeline-badge"
-              style={{
-                background: "rgba(34, 197, 94, 0.15)",
-                borderColor: "rgba(34, 197, 94, 0.4)",
-                color: "#86efac",
-              }}
-            >
-              <FaAward style={{ fontSize: "0.85em" }} /> Very Good with Honors
+            <span className="education-honors-badge">
+              <FiAward size={12} /> Very Good with Honors
             </span>
           </div>
 
-          <p style={{ color: "#d1d5db", fontSize: "0.93em", lineHeight: "1.6", marginBottom: "10px" }}>
-            Comprehensive academic study covering core foundations in Software Engineering and Computer Science, with advanced specialization in Artificial Intelligence and Machine Learning systems:
+          <p
+            style={{
+              color: "var(--text-secondary)",
+              fontSize: "14px",
+              lineHeight: "1.6",
+              marginBottom: "8px",
+            }}
+          >
+            Core foundations in Software Engineering and Computer Science, with
+            specialization in Artificial Intelligence and Machine Learning systems:
           </p>
 
           <div className="education-course-tags">
             {coursework.map((course, idx) => (
               <span key={idx} className="education-course-tag">
-                <FaBookOpen style={{ fontSize: "0.75em", color: "#c770f0" }} /> {course}
+                {course}
               </span>
             ))}
           </div>

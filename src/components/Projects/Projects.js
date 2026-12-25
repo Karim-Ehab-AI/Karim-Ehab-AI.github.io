@@ -1,7 +1,6 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
-import Particle from "../Particle";
 import candidateSearchImg from "../../Assets/Projects/candidate-search.png";
 import firstAidImg from "../../Assets/Projects/first-aid.png";
 
@@ -19,20 +18,19 @@ function Projects() {
   ];
 
   return (
-    <Container fluid className="project-section">
-      <Particle />
+    <Container fluid className="page-section">
       <Container>
-        <h1 className="project-heading">
-          My Recent <strong className="purple">Works</strong>
-        </h1>
-        <p style={{ color: "white" }}>
-          Here are the featured AI and RAG projects I've built recently.
-        </p>
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-          <Col md={6} className="project-card">
+        <div className="page-header">
+          <h1 className="page-title">Projects</h1>
+          <p className="page-subtitle">
+            Featured AI, hybrid retrieval, and multi-agent systems
+          </p>
+        </div>
+
+        <Row className="g-4">
+          <Col lg={6}>
             <ProjectCard
               imgPath={candidateSearchImg}
-              isBlog={false}
               title="AI-Powered Candidate Search & Ranking System"
               points={candidateSearchPoints}
               demoLink="https://youtu.be/EpmqGmgQxUQ?si=5Xol4pNsQzBI-9q5"
@@ -40,10 +38,9 @@ function Projects() {
             />
           </Col>
 
-          <Col md={6} className="project-card">
+          <Col lg={6}>
             <ProjectCard
               imgPath={firstAidImg}
-              isBlog={false}
               title="AI First-Aid Assistant"
               points={firstAidPoints}
               ghLink="https://github.com/Karim-Ehab-AI/AI-First-Aid-Assistant"

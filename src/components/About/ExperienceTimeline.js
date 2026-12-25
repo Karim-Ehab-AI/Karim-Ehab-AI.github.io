@@ -1,11 +1,11 @@
 import React from "react";
 import {
-  FaBriefcase,
-  FaRobot,
-  FaLaptopCode,
-  FaCalendarAlt,
-  FaMapMarkerAlt,
-} from "react-icons/fa";
+  FiBriefcase,
+  FiCpu,
+  FiCode,
+  FiCalendar,
+  FiMapPin,
+} from "react-icons/fi";
 
 function ExperienceTimeline() {
   const experiences = [
@@ -14,7 +14,7 @@ function ExperienceTimeline() {
       company: "EVA Cosmetics",
       date: "Jul 2026 – Sep 2026",
       location: "Cairo, Egypt",
-      icon: <FaRobot />,
+      icon: <FiCpu size={16} />,
       points: [
         "Top 20 finalist among 1,500+ participants in the EVA AI Hackathon, earning an AI Engineering role at EVA Cosmetics.",
         "Automated end-to-end candidate shortlisting using Azure OpenAI, Azure Blob Storage, FastAPI, and Qdrant, reducing HR screening time from days to seconds with traceable score breakdowns.",
@@ -27,7 +27,7 @@ function ExperienceTimeline() {
       company: "National Telecommunications Institute (NTI)",
       date: "Jul 2025 – Aug 2025",
       location: "Cairo, Egypt",
-      icon: <FaLaptopCode />,
+      icon: <FiCode size={16} />,
       points: [
         "Trained in NLP, LLMs, RAG, and Agentic AI workflows.",
         "Built sentiment analysis, OCR, translation, and chatbot applications using Hugging Face, crewAI, and LangChain.",
@@ -38,7 +38,7 @@ function ExperienceTimeline() {
       company: "Digital Egypt Pioneers Initiative (DEPI)",
       date: "Apr 2024 – Oct 2024",
       location: "Cairo, Egypt",
-      icon: <FaBriefcase />,
+      icon: <FiBriefcase size={16} />,
       points: [
         "Led a 5-member team building a respiratory disease classifier across 6 categories using 25,905 chest X-rays, achieving 0.93 weighted F1 and ranking Top 5 nationally.",
         "Received the Leadership Excellence award as a top DEPI team leader.",
@@ -60,16 +60,16 @@ function ExperienceTimeline() {
                 <div className="timeline-company">{exp.company}</div>
               </div>
               <div className="timeline-meta">
-                <span className="timeline-badge">
-                  <FaCalendarAlt style={{ fontSize: "0.85em" }} /> {exp.date}
+                <span className="timeline-meta-item">
+                  <FiCalendar size={12} /> {exp.date}
                 </span>
-                <span className="timeline-badge">
-                  <FaMapMarkerAlt style={{ fontSize: "0.85em" }} /> {exp.location}
+                <span className="timeline-meta-item">
+                  <FiMapPin size={12} /> {exp.location}
                 </span>
               </div>
             </div>
 
-            <ul className="timeline-desc">
+            <ul className="timeline-desc tabular-nums">
               {exp.points.map((point, pIdx) => (
                 <li key={pIdx}>{point}</li>
               ))}

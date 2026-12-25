@@ -1,104 +1,71 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
 import logo from "../Assets/logo.svg";
-import { Link } from "react-router-dom";
-import { TbCertificate } from "react-icons/tb";
-import {
-  AiOutlineHome,
-  AiOutlineFundProjectionScreen,
-  AiOutlineUser,
-} from "react-icons/ai";
-import { CgFileDocument } from "react-icons/cg";
+import { Link, useLocation } from "react-router-dom";
+import { FiHome, FiUser, FiFolder, FiAward, FiFileText } from "react-icons/fi";
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
   const [navColour, updateNavbar] = useState(false);
+  const location = useLocation();
 
-  function scrollHandler() {
-    if (window.scrollY >= 20) {
-      updateNavbar(true);
-    } else {
-      updateNavbar(false);
+  useEffect(() => {
+    function scrollHandler() {
+      updateNavbar(window.scrollY >= 20);
     }
-  }
+    window.addEventListener("scroll", scrollHandler, { passive: true });
+    scrollHandler();
+    return () => window.removeEventListener("scroll", scrollHandler);
+  }, []);
 
-  window.addEventListener("scroll", scrollHandler);
+  const navItems = [
+    { path: "/", label: "Home", icon: <FiHome size={16} /> },
+    { path: "/about", label: "About", icon: <FiUser size={16} /> },
+    { path: "/project", label: "Projects", icon: <FiFolder size={16} /> },
+    { path: "/certificates", label: "Certificates", icon: <FiAward size={16} /> },
+    { path: "/resume", label: "Resume", icon: <FiFileText size={16} /> },
+  ];
 
   return (
     <Navbar
       expanded={expand}
       fixed="top"
       expand="md"
-      className={navColour ? "sticky" : "navbar"}
+      className={`site-navbar ${navColour ? "sticky" : ""}`}
     >
       <Container>
-        <Navbar.Brand href="/" className="d-flex align-items-center">
-          <img src={logo} className="img-fluid logo" alt="brand" style={{ height: "32px", width: "auto" }} />
+        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center" aria-label="Karim Ehab Home">
+          <img src={logo} className="logo" alt="KE" />
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
-          onClick={() => {
-            updateExpanded(expand ? false : "expanded");
-          }}
+          onClick={() => updateExpanded(expand ? false : "expanded")}
         >
           <span></span>
           <span></span>
           <span></span>
         </Navbar.Toggle>
-        <Navbar.Collapse id="responsive-navbar-nav" className="justify-content-center">
-          <Nav className="mx-auto text-center" defaultActiveKey="#home">
-            <Nav.Item>
-              <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/about"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> About
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/project"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
-                Projects
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/certificates"
-                onClick={() => updateExpanded(false)}
-              >
-                <TbCertificate style={{ marginBottom: "2px" }} /> Certificates
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/resume"
-                onClick={() => updateExpanded(false)}
-              >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
-              </Nav.Link>
-            </Nav.Item>
+        <Navbar.Collapse id="responsive-navbar-nav" className="justify-content-end">
+          <Nav className="ms-auto">
+            {navItems.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Nav.Item key={item.path}>
+                  <Nav.Link
+                    as={Link}
+                    to={item.path}
+                    className={isActive ? "active" : ""}
+                    onClick={() => updateExpanded(false)}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </Nav.Link>
+                </Nav.Item>
+              );
+            })}
           </Nav>
-          <div className="d-none d-md-block" style={{ width: "45px" }}></div>
         </Navbar.Collapse>
       </Container>
     </Navbar>

@@ -1,91 +1,64 @@
 import React from "react";
 import Card from "react-bootstrap/Card";
-import Button from "react-bootstrap/Button";
-import { BsGithub } from "react-icons/bs";
-import { AiFillYoutube } from "react-icons/ai";
-import { CgWebsite } from "react-icons/cg";
+import { FiGithub, FiPlay, FiExternalLink } from "react-icons/fi";
 
 function ProjectCards(props) {
   return (
     <Card className="project-card-view">
-      <div style={{ padding: "16px 16px 0 16px", textAlign: "center" }}>
+      <div className="project-img-frame">
         <Card.Img
           variant="top"
           src={props.imgPath}
           alt={props.title}
           loading="lazy"
           decoding="async"
-          style={{
-            width: "100%",
-            height: "auto",
-            maxHeight: "280px",
-            objectFit: "contain",
-            borderRadius: "14px",
-            border: "1px solid rgba(199, 112, 240, 0.3)",
-            boxShadow: "0 6px 20px rgba(0, 0, 0, 0.45)",
-          }}
+          className="project-card-img"
         />
       </div>
 
-      <Card.Body style={{ display: "flex", flexDirection: "column", textAlign: "left", padding: "20px 24px" }}>
-        <Card.Title
-          style={{
-            fontWeight: "700",
-            fontSize: "1.3em",
-            marginBottom: "18px",
-            marginTop: "6px",
-            color: "#ffffff",
-            textAlign: "center",
-          }}
-        >
-          {props.title}
-        </Card.Title>
+      <Card.Body className="project-card-body">
+        <Card.Title className="project-card-title">{props.title}</Card.Title>
 
         {props.points && props.points.length > 0 ? (
-          <ul
-            style={{
-              color: "#d1d5db",
-              fontSize: "0.92em",
-              lineHeight: "1.65",
-              paddingLeft: "18px",
-              marginBottom: "20px",
-              flexGrow: 1,
-            }}
-          >
+          <ul className="project-points tabular-nums">
             {props.points.map((point, index) => (
-              <li key={index} style={{ marginBottom: "8px" }}>
-                {point}
-              </li>
+              <li key={index}>{point}</li>
             ))}
           </ul>
         ) : (
-          <Card.Text style={{ textAlign: "justify", flexGrow: 1 }}>
+          <Card.Text style={{ color: "var(--text-secondary)", flexGrow: 1 }}>
             {props.description}
           </Card.Text>
         )}
 
-        <div style={{ marginTop: "auto", paddingTop: "10px" }}>
+        <div style={{ marginTop: "auto", display: "flex", gap: "10px", flexWrap: "wrap" }}>
           {props.ghLink && (
-            <Button variant="primary" href={props.ghLink} target="_blank">
-              <BsGithub /> &nbsp;
-              {"GitHub"}
-            </Button>
+            <a
+              href={props.ghLink}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-unslop-primary"
+            >
+              <FiGithub size={16} />
+              <span>GitHub</span>
+            </a>
           )}
 
           {props.demoLink && (
-            <Button
-              variant="primary"
+            <a
               href={props.demoLink}
               target="_blank"
-              style={{ marginLeft: props.ghLink ? "10px" : "0" }}
+              rel="noreferrer"
+              className={props.ghLink ? "btn-unslop-secondary" : "btn-unslop-primary"}
             >
-              {props.isYoutube ? <AiFillYoutube style={{ fontSize: "1.2em" }} /> : <CgWebsite />} &nbsp;
-              {"Demo"}
-            </Button>
+              {props.isYoutube ? <FiPlay size={16} /> : <FiExternalLink size={16} />}
+              <span>Demo</span>
+            </a>
           )}
         </div>
       </Card.Body>
     </Card>
   );
 }
+
 export default ProjectCards;

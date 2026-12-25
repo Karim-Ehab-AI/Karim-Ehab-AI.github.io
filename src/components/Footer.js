@@ -1,5 +1,5 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import {
   AiFillGithub,
   AiFillYoutube,
@@ -8,67 +8,58 @@ import {
 import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 
 function Footer() {
+  const links = [
+    {
+      href: "https://www.linkedin.com/in/karim-ehab-b221a22a3/",
+      label: "LinkedIn",
+      icon: <FaLinkedinIn />,
+    },
+    {
+      href: "mailto:karim.ehab.ai@gmail.com",
+      label: "Email",
+      icon: <AiOutlineMail />,
+    },
+    {
+      href: "https://github.com/Karim-Ehab-AI",
+      label: "GitHub",
+      icon: <AiFillGithub />,
+    },
+    {
+      href: "https://www.youtube.com/@Karim-Ehab-AI",
+      label: "YouTube",
+      icon: <AiFillYoutube />,
+    },
+    {
+      href: "https://wa.me/Karim.Ehab.AI",
+      label: "WhatsApp (@Karim.Ehab.AI)",
+      icon: <FaWhatsapp />,
+    },
+  ];
+
   return (
-    <Container fluid className="footer">
-      <Row>
-        <Col md="12" className="footer-body">
+    <footer className="footer">
+      <Container>
+        <div className="footer-inner">
+          <p className="footer-brand">Karim Ehab · AI Engineer</p>
           <ul className="footer-icons">
-            <li className="social-icons">
-              <a
-                href="https://www.linkedin.com/in/karim-ehab-b221a22a3/"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <FaLinkedinIn />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="mailto:karim.ehab.ai@gmail.com"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiOutlineMail />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://github.com/Karim-Ehab-AI"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiFillGithub />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.youtube.com/@Karim-Ehab-AI"
-                style={{ color: "white" }}
-                target="_blank" 
-                rel="noopener noreferrer"
-              >
-                <AiFillYoutube />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://wa.me/Karim.Ehab.AI"
-                style={{ color: "white" }}
-                target="_blank"
-                rel="noopener noreferrer"
-                title="WhatsApp: @Karim.Ehab.AI"
-                aria-label="WhatsApp (@Karim.Ehab.AI)"
-              >
-                <FaWhatsapp />
-              </a>
-            </li>
+            {links.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  title={item.label}
+                  className="footer-icon-link"
+                >
+                  {item.icon}
+                </a>
+              </li>
+            ))}
           </ul>
-        </Col>
-      </Row>
-    </Container>
+        </div>
+      </Container>
+    </footer>
   );
 }
 
