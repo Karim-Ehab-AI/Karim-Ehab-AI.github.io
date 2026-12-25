@@ -13,6 +13,8 @@ function ProjectCards(props) {
           variant="top"
           src={props.imgPath}
           alt={props.title}
+          loading="lazy"
+          decoding="async"
           style={{
             width: "100%",
             height: "auto",

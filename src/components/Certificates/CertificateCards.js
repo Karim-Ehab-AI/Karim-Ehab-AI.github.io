@@ -1,19 +1,69 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import { FiExternalLink, FiZoomIn } from "react-icons/fi";
 import { TbCertificate } from "react-icons/tb";
 
-function CertificateCards({ img, title, issuer, date, description, link, icon }) {
+function CertificateCards({ img, title, issuer, date, description, link, icon, priority = false }) {
   const [showModal, setShowModal] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(priority);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const imgContainerRef = useRef(null);
+
+  useEffect(() => {
+    if (priority || shouldLoad || !imgContainerRef.current) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      {
+        // Start loading images slightly before they scroll into view
+        rootMargin: "450px 0px",
+        threshold: 0.01,
+      }
+    );
+
+    observer.observe(imgContainerRef.current);
+    return () => observer.disconnect();
+  }, [priority, shouldLoad]);
 
   return (
     <>
       <Card className="certificate-card">
         {img && (
-          <div className="certificate-img-container" onClick={() => setShowModal(true)}>
-            <img src={img} alt={title} className="certificate-img" />
+          <div
+            ref={imgContainerRef}
+            className="certificate-img-container"
+            onClick={() => setShowModal(true)}
+            style={{
+              backgroundColor: "rgba(255, 255, 255, 0.04)",
+              minHeight: "190px",
+            }}
+          >
+            {shouldLoad && (
+              <img
+                src={img}
+                alt={title}
+                loading={priority ? "eager" : "lazy"}
+                decoding="async"
+                onLoad={() => setIsLoaded(true)}
+                className="certificate-img"
+                style={{
+                  opacity: isLoaded ? 1 : 0,
+                  transition: "opacity 0.35s ease-in-out",
+                }}
+              />
+            )}
           </div>
         )}
 

@@ -5,7 +5,7 @@ import {
   AiFillYoutube,
   AiOutlineMail,
 } from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 
 function Footer() {
   return (
@@ -51,6 +51,18 @@ function Footer() {
                 rel="noopener noreferrer"
               >
                 <AiFillYoutube />
+              </a>
+            </li>
+            <li className="social-icons">
+              <a
+                href="https://wa.me/Karim.Ehab.AI"
+                style={{ color: "white" }}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="WhatsApp: @Karim.Ehab.AI"
+                aria-label="WhatsApp (@Karim.Ehab.AI)"
+              >
+                <FaWhatsapp />
               </a>
             </li>
           </ul>

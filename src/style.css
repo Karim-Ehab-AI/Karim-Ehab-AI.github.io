@@ -813,9 +813,14 @@ button:focus {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-wrap: nowrap;
+  gap: 16px;
   margin-bottom: 8px;
+}
+
+.timeline-header-row > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .timeline-role {
@@ -833,9 +838,11 @@ button:focus {
 
 .timeline-meta {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   gap: 8px;
   align-items: center;
+  justify-content: flex-end;
 }
 
 .timeline-badge {
@@ -849,6 +856,7 @@ button:focus {
   padding: 4px 12px;
   border-radius: 20px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .timeline-desc {

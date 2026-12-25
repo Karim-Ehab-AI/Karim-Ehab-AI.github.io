@@ -10,15 +10,16 @@ import {
 function ExperienceTimeline() {
   const experiences = [
     {
-      role: "AI Engineer Intern",
+      role: "AI Engineer",
       company: "EVA Cosmetics",
       date: "Jul 2026 – Sep 2026",
       location: "Cairo, Egypt",
       icon: <FaRobot />,
       points: [
-        "Top 20 finalist among 1,500+ participants in the EVA AI Hackathon, earning an AI Engineering internship.",
-        "Developed an explainable AI-powered candidate screening and ranking system, cutting screening time from days to seconds with transparent, traceable score breakdowns.",
-        "Achieved 95.56% Precision@5 and 91.10% NDCG@10 on 150 CVs and 30 JDs, with 3–7s search latency.",
+        "Top 20 finalist among 1,500+ participants in the EVA AI Hackathon, earning an AI Engineering role at EVA Cosmetics.",
+        "Automated end-to-end candidate shortlisting using Azure OpenAI, Azure Blob Storage, FastAPI, and Qdrant, reducing HR screening time from days to seconds with traceable score breakdowns.",
+        "Validated ranking quality against recruiter ground truth, achieving 95.6% Precision@5 and 91.1% NDCG@10 on 150 CVs and 30 JDs.",
+        "Reduced system latency by ~70% (bringing average response time below 2 seconds) and lowered API inference overhead via Redis caching and optimized retrieval pipelines.",
       ],
     },
     {
@@ -39,7 +40,7 @@ function ExperienceTimeline() {
       location: "Cairo, Egypt",
       icon: <FaBriefcase />,
       points: [
-        "Led a 5-member team building a respiratory disease classifier across 6 categories using 26,000+ chest X-rays, achieving 93% accuracy and ranking Top 5 nationally.",
+        "Led a 5-member team building a respiratory disease classifier across 6 categories using 25,905 chest X-rays, achieving 0.93 weighted F1 and ranking Top 5 nationally.",
         "Received the Leadership Excellence award as a top DEPI team leader.",
         "Trained in Machine Learning, Deep Learning, NLP, Computer Vision, Azure, and MLOps.",
       ],

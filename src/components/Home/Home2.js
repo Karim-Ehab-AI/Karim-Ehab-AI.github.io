@@ -47,6 +47,8 @@ function Home2() {
                 src={myImg}
                 className="img-fluid"
                 alt="Karim Ehab"
+                loading="lazy"
+                decoding="async"
                 style={{
                   borderRadius: "50%",
                   border: "4px solid #c770f0",

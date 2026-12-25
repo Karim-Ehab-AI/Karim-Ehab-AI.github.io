@@ -10,10 +10,18 @@ pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/$
 
 function ResumeNew() {
   const [width, setWidth] = useState(1200);
+  const [numPages, setNumPages] = useState(null);
 
   useEffect(() => {
     setWidth(window.innerWidth);
+    const handleResize = () => setWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  function onDocumentLoadSuccess({ numPages: totalPages }) {
+    setNumPages(totalPages);
+  }
 
   return (
     <div>
@@ -31,9 +39,17 @@ function ResumeNew() {
           </Button>
         </Row>
 
-        <Row className="resume">
-          <Document file={pdf} className="d-flex justify-content-center">
-            <Page pageNumber={1} scale={width > 786 ? 1.7 : 0.6} />
+        <Row className="resume" style={{ flexDirection: "column", alignItems: "center", gap: "24px" }}>
+          <Document
+            file={pdf}
+            onLoadSuccess={onDocumentLoadSuccess}
+            className="d-flex flex-column align-items-center"
+          >
+            {Array.from(new Array(numPages || 1), (_, index) => (
+              <div key={`page_${index + 1}`} style={{ marginBottom: index < (numPages || 1) - 1 ? "24px" : "0" }}>
+                <Page pageNumber={index + 1} scale={width > 786 ? 1.7 : 0.6} />
+              </div>
+            ))}
           </Document>
         </Row>
 

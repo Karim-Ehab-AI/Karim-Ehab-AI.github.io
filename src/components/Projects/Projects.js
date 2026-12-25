@@ -8,8 +8,8 @@ import firstAidImg from "../../Assets/Projects/first-aid.png";
 function Projects() {
   const candidateSearchPoints = [
     "Designed and implemented explainable hybrid retrieval with Qdrant, combining semantic and lexical search with recruiter metadata filters and weighted candidate scoring across skills, experience, and education.",
-    "Architected a Dockerized microservices system with vendor-agnostic AI interfaces (Factory Design Pattern), integrating structured CV parsing with LangChain, Gemini API, and Pydantic.",
-    "Built a custom evaluation benchmark of 150 CVs & 30 JDs using LLM-assisted arena-style ranking; achieved 95.56% Precision@5 and 91.10% NDCG@10 with Redis caching to eliminate redundant embedding and inference calls (3–7s search latency).",
+    "Architected a Dockerized microservices system with vendor-agnostic AI interfaces (Factory Design Pattern), integrating structured CV parsing with LangChain, OpenAI API / Azure OpenAI, and Pydantic.",
+    "Built a 150-CV / 30-JD evaluation benchmark via a bias-controlled LLM-as-a-Judge tournament; achieved 95.6% Precision@5 and 91.1% NDCG@10 while cutting latency by ~70% (below 2s average) via hashed, indexed skill keys and Redis caching (68% hit rate).",
   ];
 
   const firstAidPoints = [

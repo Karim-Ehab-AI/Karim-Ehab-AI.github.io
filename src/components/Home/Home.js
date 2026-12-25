@@ -9,7 +9,7 @@ import {
   AiFillYoutube,
   AiOutlineMail,
 } from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
+import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 
 function Home() {
   return (
@@ -95,6 +95,18 @@ function Home() {
                   className="icon-colour  home-social-icons"
                 >
                   <AiFillYoutube />
+                </a>
+              </li>
+              <li className="social-icons">
+                <a
+                  href="https://wa.me/Karim.Ehab.AI"
+                  target="_blank"
+                  rel="noreferrer"
+                  title="WhatsApp: @Karim.Ehab.AI"
+                  aria-label="WhatsApp (@Karim.Ehab.AI)"
+                  className="icon-colour  home-social-icons"
+                >
+                  <FaWhatsapp />
                 </a>
               </li>
             </ul>
