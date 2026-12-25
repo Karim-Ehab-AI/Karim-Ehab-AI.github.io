@@ -13,6 +13,12 @@ import { FaLinkedinIn, FaWhatsapp } from "react-icons/fa";
 import { FiArrowRight, FiFileText } from "react-icons/fi";
 
 function Home() {
+  const proofItems = [
+    { value: "95.6%", label: "Precision@5 on HR retrieval system" },
+    { value: "AI-103", label: "Microsoft Azure AI Associate" },
+    { value: "3× Top 5", label: "DEPI, Orange & EVA AI Hackathons" },
+  ];
+
   const socialLinks = [
     {
       href: "https://www.linkedin.com/in/karim-ehab-b221a22a3/",
@@ -48,15 +54,14 @@ function Home() {
         <Container>
           <Row className="align-items-center hero-enter">
             <Col lg={7} md={7}>
-              <div className="home-eyebrow">AI Engineer · Cairo, Egypt</div>
+              <div className="home-eyebrow">
+                <span className="eyebrow-dot" aria-hidden="true" />
+                <span>AI Engineer · Cairo, Egypt</span>
+              </div>
               <h1 className="home-title">Karim Ehab</h1>
               <div className="home-type-row">
                 <Type />
               </div>
-              <p className="home-subhead">
-                Building production RAG systems, hybrid retrieval pipelines, and
-                evaluation-driven multi-agent workflows.
-              </p>
               <div className="home-actions">
                 <Link to="/project" className="btn-unslop-primary btn-hero">
                   <span>View projects</span>
@@ -67,14 +72,25 @@ function Home() {
                   <span>Resume</span>
                 </Link>
               </div>
+
+              <div className="hero-proof-strip">
+                {proofItems.map((item) => (
+                  <div className="hero-proof-item" key={item.label}>
+                    <span className="hero-proof-value">{item.value}</span>
+                    <span className="hero-proof-label">{item.label}</span>
+                  </div>
+                ))}
+              </div>
             </Col>
 
             <Col lg={5} md={5} className="home-visual-wrap">
-              <img
-                src={homeLogo}
-                alt="Illustration of a developer working at a dark desk"
-                className="home-visual-img"
-              />
+              <div className="home-visual-spotlight">
+                <img
+                  src={homeLogo}
+                  alt="Illustration of a developer working at a dark desk"
+                  className="home-visual-img"
+                />
+              </div>
             </Col>
           </Row>
         </Container>

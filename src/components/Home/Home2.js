@@ -38,14 +38,17 @@ function Home2() {
               tech speaker, community mentor, and YouTube creator.
             </p>
           </Col>
+
           <Col md={4} className="home-avatar-wrap">
-            <img
-              src={myImg}
-              className="home-avatar-img"
-              alt="Karim Ehab"
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="home-avatar-card">
+              <img
+                src={myImg}
+                className="home-avatar-img"
+                alt="Karim Ehab"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </Col>
         </Row>
       </Container>

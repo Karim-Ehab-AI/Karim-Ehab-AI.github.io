@@ -6,18 +6,39 @@ function ProjectCards(props) {
   return (
     <Card className="project-card-view">
       <div className="project-img-frame">
-        <Card.Img
-          variant="top"
-          src={props.imgPath}
-          alt={props.title}
-          loading="lazy"
-          decoding="async"
-          className="project-card-img"
-        />
+        <div className="project-window">
+          <div className="project-window-bar" aria-hidden="true">
+            <span className="project-window-dot" />
+            <span className="project-window-dot" />
+            <span className="project-window-dot" />
+            {props.appLabel && (
+              <span className="project-window-title">{props.appLabel}</span>
+            )}
+          </div>
+          <Card.Img
+            variant="top"
+            src={props.imgPath}
+            alt={props.title}
+            loading="lazy"
+            decoding="async"
+            className="project-card-img"
+          />
+        </div>
       </div>
 
       <Card.Body className="project-card-body">
         <Card.Title className="project-card-title">{props.title}</Card.Title>
+
+        {props.metrics && props.metrics.length > 0 && (
+          <div className="project-metrics">
+            {props.metrics.map((metric) => (
+              <span className="project-metric-pill" key={metric.label}>
+                <span className="project-metric-value">{metric.value}</span>
+                <span className="project-metric-label">{metric.label}</span>
+              </span>
+            ))}
+          </div>
+        )}
 
         {props.points && props.points.length > 0 ? (
           <ul className="project-points tabular-nums">

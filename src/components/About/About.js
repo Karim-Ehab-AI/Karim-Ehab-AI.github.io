@@ -19,7 +19,10 @@ function About() {
 
         {/* 1. Experience */}
         <section className="about-block">
-          <h2 className="block-heading">Experience</h2>
+          <h2 className="block-heading">
+            <span className="section-index">01</span>
+            <span>Experience</span>
+          </h2>
           <p className="block-subtitle">
             Engineering internships, traineeships, and production AI development
           </p>
@@ -28,7 +31,10 @@ function About() {
 
         {/* 2. Skills */}
         <section className="about-block">
-          <h2 className="block-heading">Technical stack</h2>
+          <h2 className="block-heading">
+            <span className="section-index">02</span>
+            <span>Technical stack</span>
+          </h2>
           <p className="block-subtitle">
             Core technologies, AI frameworks, and vector databases used in production
           </p>
@@ -37,13 +43,19 @@ function About() {
 
         {/* 3. Education */}
         <section className="about-block">
-          <h2 className="block-heading">Education</h2>
+          <h2 className="block-heading">
+            <span className="section-index">03</span>
+            <span>Education</span>
+          </h2>
           <Education />
         </section>
 
         {/* 4. Community and Volunteer */}
         <section className="about-block">
-          <h2 className="block-heading">Community &amp; speaking</h2>
+          <h2 className="block-heading">
+            <span className="section-index">04</span>
+            <span>Community &amp; speaking</span>
+          </h2>
           <p className="block-subtitle">
             Leadership roles, technical workshops, and educational content creation
           </p>
@@ -52,7 +64,10 @@ function About() {
 
         {/* 5. Days I Code */}
         <section className="about-block">
-          <h2 className="block-heading">GitHub activity</h2>
+          <h2 className="block-heading">
+            <span className="section-index">05</span>
+            <span>GitHub activity</span>
+          </h2>
           <Github />
         </section>
       </Container>

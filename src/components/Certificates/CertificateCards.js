@@ -55,6 +55,10 @@ function CertificateCards({ img, title, issuer, date, description, link, icon, p
                 style={{ opacity: isLoaded ? 1 : 0 }}
               />
             )}
+            <span className="certificate-preview-badge" aria-hidden="true">
+              <FiZoomIn size={12} />
+              <span>Preview</span>
+            </span>
           </div>
         )}
 

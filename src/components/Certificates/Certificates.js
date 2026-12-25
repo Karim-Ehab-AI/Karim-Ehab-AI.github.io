@@ -97,6 +97,10 @@ function Certificates() {
       description:
         "Award of honor for excellence and leading our team to achieve top national ranking across DEPI Machine Learning track teams.",
     },
+  ];
+
+  const section2Specialized = [
+    // Major specializations & intensive programs
     {
       img: deeplearningRagImg,
       title: "Retrieval-Augmented Generation (RAG)",
@@ -116,26 +120,6 @@ function Certificates() {
       icon: <FiBookmark size={16} />,
       description:
         "Designing autonomous AI agent architectures, tool-calling workflows, memory management, reasoning loops, and multi-agent orchestration.",
-    },
-    {
-      img: developingLlmLangchainImg,
-      title: "Developing LLM Applications with LangChain",
-      issuer: "DataCamp",
-      date: "Dec 2026",
-      link: "https://www.datacamp.com/completed/statement-of-accomplishment/course/986d836f8e789adf090d8a732ea6161b1e323362?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa",
-      icon: <FiBookmark size={16} />,
-      description:
-        "Building production-ready LLM applications with LangChain, covering prompt templates, chains, structured outputs, and model integration.",
-    },
-    {
-      img: ragWithLangchainImg,
-      title: "Retrieval Augmented Generation (RAG) with LangChain",
-      issuer: "DataCamp",
-      date: "Dec 2026",
-      link: "https://www.datacamp.com/completed/statement-of-accomplishment/course/b616190739969ffab4dfb87040a296561d733af0?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa",
-      icon: <FiBookmark size={16} />,
-      description:
-        "Implementing end-to-end RAG pipelines with LangChain including document loaders, chunking strategies, vector stores, and retrieval optimization.",
     },
     {
       img: mlopsPractitionerImg,
@@ -165,29 +149,56 @@ function Certificates() {
       description:
         "Intensive training in Natural Language Processing, LLMs, RAG, and Agentic AI with hands-on applications using Hugging Face, crewAI, and LangChain.",
     },
+    // Applied LLM, RAG & vector database courses
     {
-      img: depiBusinessEnglishImg,
-      title: "Business English Track Certificate",
-      issuer: "DEPI & Berlitz",
+      img: ragWithLangchainImg,
+      title: "Retrieval Augmented Generation (RAG) with LangChain",
+      issuer: "DataCamp",
+      date: "Dec 2026",
+      link: "https://www.datacamp.com/completed/statement-of-accomplishment/course/b616190739969ffab4dfb87040a296561d733af0?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa",
       icon: <FiBookmark size={16} />,
       description:
-        "Completed professional Business English communication track as part of the DEPI scholarship program.",
+        "Implementing end-to-end RAG pipelines with LangChain including document loaders, chunking strategies, vector stores, and retrieval optimization.",
     },
-  ];
-
-  const section2Specialized = [
     {
-      img: msLearnGenAiImg,
-      title: "Develop Generative AI Apps in Azure",
-      issuer: "Microsoft Learn",
-      link: "https://learn.microsoft.com/en-us/users/karimehab-6229/achievements/qlxlckge",
+      img: developingLlmLangchainImg,
+      title: "Developing LLM Applications with LangChain",
+      issuer: "DataCamp",
+      date: "Dec 2026",
+      link: "https://www.datacamp.com/completed/statement-of-accomplishment/course/986d836f8e789adf090d8a732ea6161b1e323362?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa",
+      icon: <FiBookmark size={16} />,
+      description:
+        "Building production-ready LLM applications with LangChain, covering prompt templates, chains, structured outputs, and model integration.",
+    },
+    {
+      img: buildingRagChatbotsImg,
+      title: "Building RAG Chatbots for Technical Documentation",
+      issuer: "DataCamp",
+      date: "Dec 2026",
+      link: "https://www.datacamp.com/completed/statement-of-accomplishment/project/54324fcb-83b5-4129-a64c-68bb2669650a?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa",
       icon: <FiBookmark size={16} />,
     },
+    {
+      img: pineconeVdbImg,
+      title: "Vector Databases with Pinecone",
+      issuer: "DataCamp",
+      date: "May 2026",
+      link: "https://www.datacamp.com/completed/statement-of-accomplishment/course/10fa7c3cab1cbe3956e040654e274775228f6103",
+      icon: <FiBookmark size={16} />,
+    },
+    // Microsoft Azure learning paths
     {
       img: msLearnAgentsImg,
       title: "Develop AI Agents on Azure",
       issuer: "Microsoft Learn",
       link: "https://learn.microsoft.com/en-us/users/karimehab-6229/achievements/y4uuq7br",
+      icon: <FiBookmark size={16} />,
+    },
+    {
+      img: msLearnGenAiImg,
+      title: "Develop Generative AI Apps in Azure",
+      issuer: "Microsoft Learn",
+      link: "https://learn.microsoft.com/en-us/users/karimehab-6229/achievements/qlxlckge",
       icon: <FiBookmark size={16} />,
     },
     {
@@ -204,22 +215,7 @@ function Certificates() {
       link: "https://learn.microsoft.com/en-us/users/karimehab-6229/achievements/u7lvez73",
       icon: <FiBookmark size={16} />,
     },
-    {
-      img: pineconeVdbImg,
-      title: "Vector Databases with Pinecone",
-      issuer: "DataCamp",
-      date: "May 2026",
-      link: "https://www.datacamp.com/completed/statement-of-accomplishment/course/10fa7c3cab1cbe3956e040654e274775228f6103",
-      icon: <FiBookmark size={16} />,
-    },
-    {
-      img: buildingRagChatbotsImg,
-      title: "Building RAG Chatbots for Technical Documentation",
-      issuer: "DataCamp",
-      date: "Dec 2026",
-      link: "https://www.datacamp.com/completed/statement-of-accomplishment/project/54324fcb-83b5-4129-a64c-68bb2669650a?utm_medium=organic_social&utm_campaign=sharewidget&utm_content=soa",
-      icon: <FiBookmark size={16} />,
-    },
+    // Technical leadership, training & core LLM/ML courses
     {
       img: introLlmsImg,
       title: "Introduction to Large Language Models (LLMs)",
@@ -332,6 +328,14 @@ function Certificates() {
       link: "https://www.datacamp.com/completed/statement-of-accomplishment/course/7b866eb026655105779b1dfd5bd7fae43607165a",
       icon: <FiLayers size={16} />,
     },
+    {
+      img: depiBusinessEnglishImg,
+      title: "Business English Track Certificate",
+      issuer: "DEPI & Berlitz",
+      icon: <FiLayers size={16} />,
+      description:
+        "Completed professional Business English communication track as part of the DEPI scholarship program.",
+    },
   ];
 
   const totalCount =
@@ -422,7 +426,7 @@ function Certificates() {
               <span className="cert-section-header-icon">
                 <FiBookmark size={18} />
               </span>
-              <span>Specialized AI, Azure learning paths &amp; programs</span>
+              <span>Specialized AI courses &amp; programs</span>
             </div>
             <Row className="g-4">
               {section2Specialized.map((cert, index) => (
